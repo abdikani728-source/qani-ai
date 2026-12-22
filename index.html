@@ -159,16 +159,18 @@ const sugEl=document.getElementById('sug');
 ["Muqdisho waa xagee?","Caasimada Soomaaliya?","Waa maxay AI?","Maxaad taqaan?"].forEach(t=>{let s=document.createElement('span');s.textContent=t;s.onclick=()=>{inp.value=t;send()};sugEl.appendChild(s)});
 function findAnswer(text){
   text=text.toLowerCase();
+  let stop=["waa","maxay","waxaa","ma","ee","ka","ku","u","yaa","ta"];
+  let words=text.split(/[^a-z0-9]+/).filter(w=>w && !stop.includes(w));
   let best=null,bestScore=0;
   for(let [k,a] of QA){
+    let kw=k.toLowerCase().split(" ").filter(w=>!stop.includes(w));
     let score=0;
-    let words=k.split(" ");
-    for(let w of words){ if(text.includes(w)) score++; }
-    if(k===text) score+=10;
+    for(let w of kw){ if(words.includes(w)) score+=w.length; }
+    if(k.toLowerCase()===text) score+=100;
     if(score>bestScore){bestScore=score;best=a;}
   }
   if(bestScore>0) return best;
-  return "Waan ka xumahay, su'aashaan kuma jirto 100 su'aalood ee aan aqaan. 😅 Isku day su'aal kale sida: 'Muqdisho waa xagee?' ama 'Waa maxay caasimada Soomaaliya?' ama 'Maxaad taqaan?'";
+  return "Waan ka xumahay, su'aashaan kuma jirto 100 su'aalood ee aan aqaan. Isku day: 'Muqdisho waa xagee?'";
 }
 function addMsg(t,cls){let d=document.createElement('div');d.className='msg '+cls;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 function send(){
