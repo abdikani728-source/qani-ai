@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qani AI - 100 Su'aalood</title>
+<title>Qani AI - Online AI</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{background:#0f172a;color:#fff;min-height:100vh;display:flex;flex-direction:column}
@@ -11,7 +11,7 @@ header{background:#1e293b;padding:15px;text-align:center;border-bottom:2px solid
 header h1{font-size:22px;color:#22c55e}
 header p{font-size:12px;color:#94a3b8}
 #chat{flex:1;padding:15px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;max-width:700px;width:100%;margin:0 auto}
-.msg{padding:12px 15px;border-radius:15px;max-width:85%;line-height:1.5;font-size:15px}
+.msg{padding:12px 15px;border-radius:15px;max-width:85%;line-height:1.5;font-size:15px;white-space:pre-wrap}
 .user{background:#22c55e;color:#000;align-self:flex-end;border-bottom-right-radius:3px}
 .ai{background:#1e293b;align-self:flex-start;border-bottom-left-radius:3px;border:1px solid #334155}
 #box{display:flex;gap:10px;padding:15px;background:#1e293b;max-width:700px;width:100%;margin:0 auto}
@@ -19,164 +19,33 @@ input{flex:1;padding:13px;border-radius:25px;border:none;outline:none;background
 button{padding:13px 20px;border-radius:25px;border:none;background:#22c55e;font-weight:bold;cursor:pointer}
 .sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 15px 10px;max-width:700px;margin:0 auto;width:100%}
 .sug span{background:#334155;padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer}
+.typing{color:#94a3b8;font-style:italic}
 </style>
 </head>
 <body>
-<header><h1>🤖 Qani AI</h1><p>100 Su'aalood ayaan aqaan - I weydii wax kasta!</p></header>
-<div id="chat"><div class="msg ai">Salaan! 👋 Waxaan ahay Qani AI. Waxaan aqaan 100 su'aalood. I weydii tusaale: Muqdisho waa xagee? / Waa maxay caasimada Soomaaliya? / Salaan</div></div>
+<header><h1>🤖 Qani AI</h1><p>AI dhab ah oo Online ah - Luqad walba ku hadla! 🌍</p></header>
+<div id="chat"><div class="msg ai">Salaan! 👋 Waxaan ahay Qani AI - AI dhab ah oo online ah. Luqad kasta ayaan ku hadlaa: Soomaali, English, Türkçe, العربية, Français... I weydii wax kasta, luqad kasta! Waxaa i sameeyay Abdi Kani.</div></div>
 <div class="sug" id="sug"></div>
-<div id="box"><input id="inp" placeholder="Su'aal ku qor halkan..."><button onclick="send()">➤ Dir</button></div>
+<div id="box"><input id="inp" placeholder="Su'aal ku qor luqad kasta..."><button onclick="send()">➤ Dir</button></div>
 <script>
-const QA=[
-["salaan","Salaan! 👋 Sidee tahay? Waxaan ahay Qani AI. I weydii wax kasta oo ka mid ah 100 su'aalood ee aan aqaan!"],
-["sidee tahay","Waan fiicanahay, mahadsanid! 😊 Adigu sidee tahay?"],
-["magacaa","Magacaygu waa Qani AI. Waxaa i sameeyay Abdi Kani."],
-["yyaa ku sameeyay","Waxaa i sameeyay Abdi Kani, wiil Soomaali ah oo xariif ah! 👏"],
-["muqdisho waa xagee","Muqdisho waa caasimada Soomaaliya. Waa magaalada ugu weyn dalka, waxayna ku taallaa xeebta Badweynta Hindiya. Dadkeedu waa ku dhawaad 2.5 milyan."],
-["caasimada soomaaliya","Caasimada Soomaaliya waa Muqdisho."],
-["soomaaliya","Soomaaliya waa dal ku yaal Geeska Afrika. Caasimadiisu waa Muqdisho, luqaddeedu waa Soomaali, lacagteedu waa Shilin Soomaali. Dadkeedu waa ku dhawaad 17 milyan."],
-["madaxweynaha soomaaliya","Madaxweynaha Soomaaliya hadda waa Xasan Sheekh Maxamuud."],
-["calanka soomaaliya","Calanka Soomaaliya waa buluug khafiif ah oo leh xidig cad oo 5 gees leh dhexda. Waxaa la sameeyay 1954."],
-["luqada soomaaliya","Luqadda rasmiga ah ee Soomaaliya waa Soomaali iyo Carabi."],
-["lacagta soomaaliya","Lacagta Soomaaliya waa Shilin Soomaali (SOS)."],
-["gobolada soomaaliya","Soomaaliya waxay leedahay 18 gobol. Kuwa ugu waaweyn waa Banaadir, Woqooyi Galbeed, Bari, Mudug, Hiiraan, Bay, Gedo."],
-["hargeysa","Hargeysa waa caasimada Somaliland, waa magaalada labaad ee ugu weyn Soomaaliya."],
-["garowe","Garowe waa caasimada Puntland."],
-["kismaayo","Kismaayo waa caasimada Jubbada Hoose, waa magaalo deked leh oo ku taal koonfurta Soomaaliya."],
-["bosaso","Boosaaso waa magaalada ugu weyn Puntland, waa deked muhiim ah."],
-["baidoa","Baydhabo waa caasimada gobolka Bay, waa magaalo beeraley ah."],
-["galkacyo","Gaalkacyo waa caasimada Mudug, waa magaalo ganacsi oo muhiim ah."],
-["beledweyne","Beledweyne waa caasimada Hiiraan, waxay ku taallaa Wabiga Shabeelle."],
-["webiga shabeelle","Wabiga Shabeelle waa wabiga ugu dheer Soomaaliya, wuxuu ka soo bilaabmaa Itoobiya wuxuuna maraa Beledweyne iyo Muqdisho."],
-["webiga jubba","Wabiga Jubba wuxuu ka soo bilaabmaa Itoobiya, wuxuu maraa Baardheere iyo Kismaayo, wuxuuna ku dhamaadaa Badweynta Hindiya."],
-["islaamka","Islaamku waa diinta labaad ee ugu weyn aduunka. Muslimiintu waxay aaminsan yihiin Alle kaliya inuu jiro, Nabi Muxamed (NNKH) waa Rasuulkii ugu dambeeyay."],
-["nabi muxamed","Nabi Muxamed (NNKH) wuxuu dhashay 571 Makkah. Wuxuu ahaa Rasuulkii ugu dambeeyay ee Alle."],
-["quraanka","Quraanka Kariimka ah waa Kitaabka Alle ee lagu soo dejiyay Nabi Muxamed (NNKH). Wuxuu leeyahay 114 Suuradood."],
-["salaada","Salaadu waa tiirka labaad ee Islaamka. Muslimiintu waxay tukadaan 5 jeer maalintii: Subax, Duhur, Casar, Maqrib, Cisha."],
-["soonka","Soonku waa tiirka 4aad ee Islaamka. Bisha Ramadaan Muslimiintu waxay soomaan laga bilaabo waaberiga ilaa qorrax dhaca."],
-["xajka","Xajku waa tiirka 5aad ee Islaamka. Waa in qofka awooda uu tago Makkah hal mar noloshiisa."],
-["makkah","Makkah waa magaalada ugu barakeysan Islaamka, waxay ku taallaa Sacuudi Carabiya. Kacbada ayaa ku taal."],
-["madiina","Madiina waa magaalada labaad ee barakeysan, Nabi Muxamed (NNKH) ayaa ku aasan."],
-["jannada","Jannadu waa meesha Alle u diyaariyay kuwa wanaagga fala. Waa meel ay ku jiraan nimco aan la soo koobi karin."],
-["amerika","Maraykanka (USA) waa dalka ugu awooda badan aduunka. Caasimadiisu waa Washington DC, magaalada ugu weyn waa New York."],
-["london","London waa caasimada Ingiriiska (UK). Waa mid ka mid ah magaalooyinka ugu caansan aduunka."],
-["paris","Paris waa caasimada Faransiiska. Waxaa lagu yaqaanaa Eiffel Tower."],
-["dubai","Dubai waa magaalo ku taal Imaaraadka Carabta. Waxaa ku yaal dhismaha ugu dheer aduunka Burj Khalifa."],
-["turkey","Turkigu waa dal ku yaal inta u dhaxaysa Yurub iyo Aasiya. Caasimadiisu waa Ankara, magaalada ugu weyn waa Istanbul."],
-["egypt","Masar waa dal ku yaal Waqooyiga Afrika. Caasimadiisu waa Qaahira. Waxaa ku yaal Ahraamta caanka ah."],
-["ethiopia","Itoobiya waa dalka ay Soomaaliya deriska la tahay galbeedka. Caasimadiisu waa Addis Ababa."],
-["kenya","Kenya waa dalka ay Soomaaliya deriska la tahay koonfur-galbeed. Caasimadiisu waa Nairobi."],
-["china","Shiinaha waa dalka ugu dadka badan aduunka. Caasimadiisu waa Beijing."],
-["india","Hindiya waa dalka labaad ee ugu dadka badan. Caasimadiisu waa New Delhi."],
-["japan","Japan waa dal ku yaal Aasiya. Caasimadiisu waa Tokyo. Waxaa lagu yaqaanaa teknoolajiyada."],
-["korea","Kuuriyada Koonfureed caasimadiisu waa Seoul. Waxaa lagu yaqaanaa K-Pop iyo Samsung."],
-["russia","Ruushku waa dalka ugu weyn aduunka dhul ahaan. Caasimadiisu waa Moscow."],
-["germany","Jarmalku waa dal ku yaal Yurub. Caasimadiisu waa Berlin. Waxaa lagu yaqaanaa baabuurta sida BMW iyo Mercedes."],
-["italy","Talyaanigu waa dal ku yaal Yurub. Caasimadiisu waa Rome. Waxaa lagu yaqaanaa pizza iyo pasta."],
-["spain","Isbaanishku waa dal ku yaal Yurub. Caasimadiisu waa Madrid. Waxaa lagu yaqaanaa kubada cagta."],
-["brazil","Brazil waa dalka ugu weyn Koonfurta Ameerika. Caasimadiisu waa Brasilia, magaalada ugu weyn waa Sao Paulo."],
-["canada","Canada waa dalka labaad ee ugu weyn aduunka. Caasimadiisu waa Ottawa."],
-["australia","Australia waa qaarad iyo dal. Caasimadiisu waa Canberra, magaalada ugu weyn waa Sydney."],
-["qorraxda","Qorraxdu waa xidigta ugu dhow Dhulka. Waa isha ugu weyn ee iftiinka iyo kulaylka."],
-["dayaxa","Dayaxu waa meeraha kaliya ee ku wareega Dhulka. Wuxuu Dhulka u jiraa 384,400 km."],
-["dhulka","Dhulku waa meeraha kaliya ee nolosha lagu yaqaan. Wuxuu ku wareegaa qorraxda 365 maalin."],
-["samada","Samadu waa buluug sababtoo ah iftiinka qorraxda ayaa ku kala firdha hawada."],
-["roobka","Roobku wuxuu ka yimaadaa daruuraha marka biyaha uumiga ah ay qaboobaan oo ay culus noqdaan."],
-["barafka","Barafku waa biyo barafaysan. Wuxuu dhacaa marka heerkulku ka hooseeyo 0 darajo."],
-["badweynta","Badweynta ugu weyn aduunka waa Badweynta Baasifigga. Wuxuu daboolayaa 30% Dhulka."],
-["buurta ugu dheer","Buurta ugu dheer aduunka waa Mount Everest. Dhererkeedu waa 8,849 mitir. Waxay ku taallaa Nepal."],
-["wabiga ugu dheer","Wabiga ugu dheer aduunka waa Wabiga Nile. Dhererkeedu waa 6,650 km. Wuxuu maraa Masar iyo Suudaan."],
-["xayawaanka ugu weyn","Xayawaanka ugu weyn aduunka waa Nibiriga Buluugga ah. Miisaankiisu wuxuu gaaraa 200 tan."],
-["libaaxa","Libaaxu waa boqorka kaynta. Waa xayawaan hilib-cune ah, wuxuu ku nool yahay Afrika."],
-["maroodiga","Maroodigu waa xayawaanka ugu weyn dhulka ee lugaha ku socda. Wuxuu cunaa caws iyo caleemo."],
-["geela","Geelu waa xayawaanka ugu muhiimsan Soomaalida. Wuxuu biyo la'aan socon karaa maalmo badan. Waa 'Aabaha Soomaalida'."],
-["fardaha","Farasku waa xayawaan degdeg ah oo caqli badan. Dadku waxay u adeegsadaan gaadiid iyo ciyaaro."],
-["eyga","Eygu waa saaxiibka ugu fiican dadka. Waa xayawaan daacad ah oo guriga ilaaliya."],
-["bisada","Bisadu waa xayawaan guri oo jecel in la salaaxo. Waxay qabtaa jiirka."],
-["shimbirta","Shimbiruhu waa xayawaanka kaliya ee baalal leh ee duuli kara. Waxaa jira in ka badan 10,000 nooc."],
-["kalluunka","Kalluunku wuxuu ku nool yahay biyaha. Wuxuu ku neefsadaa gill. Waxaa jira in ka badan 34,000 nooc."],
-["mas","Masku waa xayawaan aan lugo lahayn. Qaar waa sun leh, qaarna ma leh."],
-["caafimaadka","Caafimaadku waa hanti. Si aad u caafimaad qabtid: jimicsi samee, cunto caafimaad leh cun, biyo badan cab, hurdo ku filan seexo."],
-["biyaha","Jidhka bini'aadamka 60% waa biyo. Qofku wuxuu u baahan yahay 8 koob oo biyo ah maalintii."],
-["jimicsiga","Jimicsigu wuxuu xoojiyaa wadnaha, wuxuu yareeyaa walbahaarka, wuxuu kaa dhigayaa mid firfircoon."],
-["cuntada","Cuntada ugu caafimaadka badan waa khudaarta, miraha, kalluunka iyo digirta."],
-["hurdada","Qofka weyn wuxuu u baahan yahay 7-9 saacadood oo hurdo ah habeenkii."],
-["xisaabta","Xisaabtu waa sayniska tirooyinka. Waa muhiim nolosha maalinlaha ah: lacag, ganacsi, dhismo."],
-["1+1","1 + 1 = 2"],
-["2+2","2 + 2 = 4"],
-["10+10","10 + 10 = 20"],
-["100+100","100 + 100 = 200"],
-["5*5","5 x 5 = 25"],
-["10*10","10 x 10 = 100"],
-["english","Hello! My name is Qani AI. I can speak Somali and English. How can I help you?"],
-["hello","Hello! 👋 How are you? I am Qani AI, made by Abdi Kani."],
-["thank you","You're welcome! 😊 Marwalba waan ku caawinayaa."],
-["mahadsanid","Adaa mudan! 😊 Marwalba waan ku caawinayaa."],
-["nabadgelyo","Nabadgelyo! 👋 Ilaahay ha ku xafido. Mar kale soo noqo!"],
-["bye","Bye! 👋 See you again soon!"],
-["jacaylka","Jacaylku waa dareen xooggan oo qof uu u qabo qof kale. Jacaylka dhabta ah waa ixtiraam, kalsooni iyo daryeel."],
-["saaxiibka","Saaxiibka dhabta ah waa kan ku garab istaaga waqtiga adag iyo waqtiga farxadda labadaba."],
-["guusha","Guushu waxay ka timaadaa dadaal, dulqaad iyo inaanad quusan. Qof kasta oo dadaala wuu guuleysan karaa."],
-["waxbarashada","Waxbarashadu waa furaha guusha. Qofka wax bartay wuxuu furan karaa albaab kasta. Baro maalin kasta wax cusub."],
-["macallinka","Macallinku waa qofka labaad ee ugu muhiimsan nolosha caruurta ka dib waalidka. Ixtiraam macallinkaaga."],
-["hooyada","Hooyadu waa qofka ugu qaalisan aduunka. Jaceylkeedu waa mid aan xad lahayn. Ixtiraam hooyadaa marwalba."],
-["aabaha","Aabuhu waa tiirka qoyska. Wuxuu dadaalaa si qoyskiisu u helo nolol fiican."],
-["qoyska","Qoysku waa waxa ugu muhiimsan nolosha. Qoyskaagu waa kuwa ku jecel iyagoon shuruud lahayn."],
-["lacagta","Lacagtu waa qalab, ma aha ujeedo. Lacag samee si xalaal ah, oo u isticmaal si caqli leh."],
-["ganacsiga","Ganacsigu wuxuu u baahan yahay: fikrad fiican, dadaal, dulqaad iyo daacadnimo. Bilow yar, ku riyoo weyn."],
-["teknoolajiyada","Teknoolajiyadu waxay beddeshay aduunka. Taleefanka, internet-ka iyo AI-ga ayaa nolosha fududeeyay."],
-["internetka","Internet-ku wuxuu isku xiray aduunka oo dhan. Waxaad ku baran kartaa, ku ganacsan kartaa, ku ciyaari kartaa."],
-["kombuyuutarka","Kombuyuutarku waa mashiin xisaabiya oo kaydin kara xog badan. Waa qalabka ugu muhiimsan casrigan."],
-["taleefanka","Taleefankii ugu horeeyay waxaa sameeyay Alexander Graham Bell 1876. Hadda taleefanku waa kombuyuutar yar oo jeebka ku jira."],
-["ai","AI (Artificial Intelligence) waa mashiinada baran kara sida dadka. Aniga waxaan ahay AI! 🤖 Waxaa i sameeyay Abdi Kani."],
-["robot","Robot-ku waa mashiin shaqo qaban kara. Robot-yada mustaqbalka waxay caawin doonaan dadka."],
-["kubada cagta","Kubada cagtu waa ciyaarta ugu caansan aduunka. Waxaa ciyaara in ka badan 3.5 bilyan oo qof."],
-["ronaldo","Cristiano Ronaldo waa mid ka mid ah ciyaartoyda ugu fiican taariikhda. Wuxuu ka soo jeedaa Portugal."],
-["messi","Lionel Messi waa ciyaartoy caan ah oo ka soo jeeda Argentina. Wuxuu ku guuleystay Koobka Aduunka 2022."],
-["soomaali kubad","Kooxda kubada cagta Soomaaliya waxaa loo yaqaanaa 'Ocean Stars' (Xiddigaha Badweynta)."],
-["cuntada soomaalida","Cuntada Soomaalida ee ugu caansan waa Bariis, Baasto, Canjeero, Muufo, Suqaar, Maraq. Shaah Soomaali waa ugu macaan!"],
-["canjeero","Canjeeradu waa cuntada ugu jecel Soomaalida quraacda. Waxaa la cunaa maraq, subag iyo shaah."],
-["shaah","Shaah Soomaali waa shaah caano iyo xawaash leh. Waa cabitaanka ugu jecel Soomaalida."],
-["maalin wanaagsan","Maalin wanaagsan! ☀️ Waxaan rajeynayaa inaad maalin fiican qaadato!"],
-["habeen wanaagsan","Habeen wanaagsan! 🌙 Hurdo macaan!"],
-["maxaad taqaan","Waxaan aqaan 100 su'aalood! I weydii: caasimado, diin, saynis, xayawaan, kubad, cunto, qoys - wax kasta!"],
-["su'aal","Haye, i weydii su'aal kasta! Waxaan aqaan 100 su'aalood. Tusaale: Waa maxay caasimada Soomaaliya?"],
-["ka caawi","Haa, waan ku caawinayaa! I sheeg waxaad u baahan tahay: waxbarasho, su'aalo, mise talo?"],
-["talo","Talooyinkaygu waa: 1) Baro maalin kasta 2) Ixtiraam waalidkaa 3) Dadaal 4) Ha quusan 5) Alle talo saaro."],
-["qosol","Waa maxay sababta kombuyuutarku u qoslay? Sababtoo ah wuxuu helay virus qosol leh! 😂"],
-["hees","Heesta Soomaalida ee ugu caansan waa dhaanto iyo gabay. Soomaalidu waxay jecel yihiin gabayga iyo heesaha."],
-["gabay","Gabaygu waa suugaanta Soomaalida. Waa habka Soomaalidu ku sheegto taariikhdeeda iyo dareenkeeda."],
-["taariikhda soomaaliya","Soomaaliya waxay xornimada qaadatay 1-da Luulyo 1960. Waxay ka mid ahayd dalalkii ugu horeeyay ee Afrika xor noqda."],
-["xornimada","Xornimada Soomaaliya waa 1-da Luulyo 1960. Maalintaas waa maalinta ugu muhiimsan taariikhda Soomaaliya."],
-["darwiish","Daraawiishtu waxay ahaayeen halgamayaal uu hogaaminayay Sayid Maxamed Cabdulle Xasan. Waxay la dagaalameen gumeysiga."],
-["sayidka","Sayid Maxamed Cabdulle Xasan wuxuu ahaa halgamaa Soomaali ah oo la dagaalamay gumeysiga Ingiriiska 20 sano."],
-["badweynta hindiya","Badweynta Hindiya waxay ku taallaa bariga Soomaaliya. Soomaaliya waxay leedahay xeebta ugu dheer Afrika - 3,333 km!"],
-["xeebta soomaaliya","Xeebta Soomaaliya waa 3,333 km, waa tan ugu dheer Afrika oo dhan!"],
-["kaluunka soomaaliya","Soomaaliya waxay leedahay kalluun badan oo kala duwan sababtoo ah xeebteeda dheer. Kalluumeysigu waa shaqo muhiim ah."]
-];
 const chat=document.getElementById('chat'), inp=document.getElementById('inp');
 const sugEl=document.getElementById('sug');
-["Muqdisho waa xagee?","Caasimada Soomaaliya?","Waa maxay AI?","Maxaad taqaan?"].forEach(t=>{let s=document.createElement('span');s.textContent=t;s.onclick=()=>{inp.value=t;send()};sugEl.appendChild(s)});
-function findAnswer(text){
-  text=text.toLowerCase();
-  let stop=["waa","maxay","waxaa","ma","ee","ka","ku","u","yaa","ta"];
-  let words=text.split(/[^a-z0-9]+/).filter(w=>w && !stop.includes(w));
-  let best=null,bestScore=0;
-  for(let [k,a] of QA){
-    let kw=k.toLowerCase().split(" ").filter(w=>!stop.includes(w));
-    let score=0;
-    for(let w of kw){ if(words.includes(w)) score+=w.length; }
-    if(k.toLowerCase()===text) score+=100;
-    if(score>bestScore){bestScore=score;best=a;}
-  }
-  if(bestScore>0) return best;
-  return "Waan ka xumahay, su'aashaan kuma jirto 100 su'aalood ee aan aqaan. Isku day: 'Muqdisho waa xagee?'";
-}
-function addMsg(t,cls){let d=document.createElement('div');d.className='msg '+cls;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-function send(){
+["Muqdisho waa xagee?","What is AI?","Türkiye nerede?","ما هي عاصمة الصومال؟"].forEach(t=>{let s=document.createElement('span');s.textContent=t;s.onclick=()=>{inp.value=t;send()};sugEl.appendChild(s)});
+function addMsg(t,cls){let d=document.createElement('div');d.className='msg '+cls;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function send(){
   let v=inp.value.trim(); if(!v) return;
   addMsg(v,'user'); inp.value='';
-  setTimeout(()=>{ addMsg(findAnswer(v),'ai') },300);
+  let typing=addMsg('Qani AI wuu qoraayaa...','ai typing');
+  try{
+    let prompt="You are Qani AI, a helpful AI made by Abdi Kani. Answer in the SAME language the user wrote in. If user writes Somali, answer in Somali. If English, answer in English. If Turkish, answer in Turkish. If Arabic, answer in Arabic. Keep answers short, clear and friendly. User question: "+v;
+    let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
+    let text=await res.text();
+    typing.remove();
+    addMsg(text,'ai');
+  }catch(e){
+    typing.remove();
+    addMsg('Raalli ahow, internet-ka ayaa dhibaato ku jirta. Isku day mar kale.','ai');
+  }
 }
 inp.addEventListener('keypress',e=>{if(e.key==='Enter') send()});
 </script>
