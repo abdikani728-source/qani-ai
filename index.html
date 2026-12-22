@@ -39,7 +39,7 @@ async function send(){
   addMsg(q,'user'); input.value='';
   const loading=addMsg('Waan fekerayaa...','ai');
   try{
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,{
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({contents:[{parts:[{text:"Waxaad tahay Qani AI, kaaliye saaxiibtinimo leh oo ku hadla Soomaali. Haddii qofku ku weydiiyo Soomaali, Soomaali ugu jawaab. Haddii Turkish, Turkish ugu jawaab. Haddii English, English ugu jawaab. Jawaab gaaban oo cad bixi. Su'aasha: "+q}]}]})
